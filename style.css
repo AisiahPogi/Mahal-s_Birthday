@@ -1,0 +1,331 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #C41E3A 0%, #8B1A2E 100%); 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.message-container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.message-card {
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe6ea 100%);
+    border-radius: 20px;
+    padding: 60px 45px;
+    box-shadow: 0 20px 60px rgba(196, 30, 58, 0.4);
+    text-align: center;
+    animation: slideIn 0.8s ease-out;
+    border: 3px solid #FFB6C1;
+    position: relative;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.message-title {
+    color: #C41E3A;
+    font-size: 2.8em;
+    margin-bottom: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(196, 30, 58, 0.1);
+    animation: fadeInScale 0.8s ease-out 0.2s both;
+}
+
+.message-text {
+    color: #444;
+    font-size: 1.05em;
+    line-height: 2;
+    margin-bottom: 35px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    animation: fadeInScale 0.8s ease-out 0.4s both;
+}
+
+.highlight {
+    color: #C41E3A;
+    font-weight: 700;
+    font-size: 1.15em;
+}
+
+.special-number {
+    color: #FF69B4;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+.message-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #C41E3A, transparent);
+    margin: 20px auto 30px;
+    border-radius: 2px;
+}
+
+.message-footer {
+    border-top: 3px solid #FFB6C1;
+    padding-top: 25px;
+    margin-top: 35px;
+    animation: fadeInScale 0.8s ease-out 0.6s both;
+}
+
+.footer-text {
+    color: #C41E3A;
+    font-size: 1.2em;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.download-button {
+    background: linear-gradient(135deg, #C41E3A 0%, #8B1A2E 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+    font-family: inherit;
+    letter-spacing: 0.5px;
+}
+
+.download-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+    background: linear-gradient(135deg, #A01832 0%, #7A1528 100%);
+}
+
+.download-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(196, 30, 58, 0.3);
+}
+
+.download-icon {
+    font-size: 1.1em;
+    transition: transform 0.3s ease;
+}
+
+.download-button:hover .download-icon {
+    transform: scale(1.1);
+}
+
+.heart-decoration {
+    position: absolute;
+    font-size: 2.5em;
+    opacity: 0.4;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart-decoration.top-left {
+    top: 20px;
+    left: 20px;
+    animation-delay: 0s;
+}
+
+.heart-decoration.top-right {
+    top: 20px;
+    right: 20px;
+    animation-delay: 1s;
+}
+
+.heart-decoration.bottom-left {
+    bottom: 30px;
+    left: 30px;
+    animation-delay: 2s;
+}
+
+.heart-decoration.bottom-right {
+    bottom: 30px;
+    right: 30px;
+    animation-delay: 1.5s;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .message-card {
+        padding: 40px 30px;
+        border-radius: 15px;
+    }
+
+    .message-title {
+        font-size: 2.2em;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    .message-text {
+        font-size: 1em;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .heart-decoration {
+        font-size: 2em;
+    }
+
+    .heart-decoration.top-left,
+    .heart-decoration.top-right {
+        top: 15px;
+    }
+
+    .heart-decoration.bottom-left,
+    .heart-decoration.bottom-right {
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .message-card {
+        padding: 30px 20px;
+        border-radius: 12px;
+    }
+
+    .message-title {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    .message-text {
+        font-size: 0.95em;
+        line-height: 1.7;
+        margin-bottom: 25px;
+        letter-spacing: 0.3px;
+    }
+
+    .highlight {
+        font-size: 1.1em;
+    }
+
+    .special-number {
+        font-size: 1.05em;
+    }
+
+    .message-divider {
+        width: 60px;
+        height: 2px;
+        margin: 15px auto 25px;
+    }
+
+    .message-footer {
+        padding-top: 20px;
+        margin-top: 25px;
+    }
+
+    .download-button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .footer-text {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+    }
+
+    .heart-decoration {
+        font-size: 1.5em;
+        opacity: 0.3;
+    }
+
+    .heart-decoration.top-left {
+        top: 10px;
+        left: 10px;
+    }
+
+    .heart-decoration.top-right {
+        top: 10px;
+        right: 10px;
+    }
+
+    .heart-decoration.bottom-left {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .heart-decoration.bottom-right {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .message-card {
+        padding: 25px 15px;
+    }
+
+    .message-title {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+
+    .message-text {
+        font-size: 0.9em;
+        line-height: 1.6;
+    }
+
+    .footer-text {
+        font-size: 1em;
+    }
+
+    .heart-decoration {
+        display: none; 
+    }
+}
